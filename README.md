@@ -1,3 +1,13 @@
+> ## ⚠️ Fork: DiAuto for Harman GWMv2 (Haval Jolion)
+>
+> This is a **modified version** of [DiAuto](https://github.com/shihabal3amri/DiAuto) by shihabal3amri, maintained by [OmOiYuMe](https://github.com/OmOiYuMe). It is **not** the official build and is not supported by the original author.
+>
+> **Changes (2026-11-28)**, on top of DiAuto `0.3.12`, both also sent upstream:
+> - Reclaim the OEM side panel (clock card) on Harman GWMv2 with `OEM_FULLSCREEN_BIT` — [upstream PR #91](https://github.com/shihabal3amri/DiAuto/pull/91)
+> - Resend AA margins when the surface grows back to full size, so 1080p fills the 1920x720 panel — [upstream PR #92](https://github.com/shihabal3amri/DiAuto/pull/92)
+>
+> Builds are in this fork's [Releases](https://github.com/OmOiYuMe/DiAuto/releases), each tagged with the exact source it was built from. Licensed under **AGPL v3**, same as the original (see [LICENSE](LICENSE)). The release APK is signed with a different key than the official one: uninstall the official DiAuto before installing it. Setup notes for the Haval Jolion: [haval-jolion-devarias / android-auto](https://github.com/ferminarias/haval-jolion-devarias/tree/main/android-auto).
+
 # DiAuto
 
 **Android Auto on your BYD display. Wireless or USB.**

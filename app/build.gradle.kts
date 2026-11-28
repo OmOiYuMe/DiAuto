@@ -72,7 +72,7 @@ android {
         minSdk = 16
         targetSdk = 36
         versionCode = 112
-        versionName = "0.3.12"
+        versionName = "0.3.12-harman.1"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
