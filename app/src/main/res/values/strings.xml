@@ -275,6 +275,8 @@
 
     <string name="start_in_fullscreen_mode">Screen mode</string>
     <string name="start_in_fullscreen_mode_description">Choose how system bars (status and navigation) should be handled.</string>
+    <string name="harman_fullscreen">Hide side panel (Harman)</string>
+    <string name="harman_fullscreen_description">For Haval / GWM cars with a Harman head unit. Hides the clock panel beside Android Auto in immersive mode. Leave off on other cars.</string>
     <string name="fullscreen_none">Normal (All bars visible)</string>
     <string name="fullscreen_immersive">Immersive (Overlay Notch)</string>
     <string name="fullscreen_status_only">Hide status bar only</string>

@@ -18,9 +18,13 @@ object SystemUI {
      * Undocumented systemUiVisibility bit that Harman gwmv2 head units (GWM / Haval, e.g.
      * the Jolion) honor to grant the app the full screen, reclaiming the OEM side panel
      * (the clock / now-playing card drawn next to the projection). It is an unused flag
-     * bit on AOSP, so setting it is a no-op on non-Harman devices.
+     * bit on AOSP. Only set when the user turned [Settings.harmanFullscreen] on.
      */
     const val OEM_FULLSCREEN_BIT = 0x8
+
+    /** Whether [OEM_FULLSCREEN_BIT] belongs in the window's flags: opted in, and immersive. */
+    fun wantsOemFullscreen(mode: Settings.FullscreenMode, enabled: Boolean): Boolean =
+        enabled && (mode == Settings.FullscreenMode.IMMERSIVE || mode == Settings.FullscreenMode.IMMERSIVE_WITH_NOTCH)
 
     fun apply(window: Window, root: View, mode: Settings.FullscreenMode, onInsetsChanged: (() -> Unit)? = null) {
         // Always keep screen on for Headunit functionality
@@ -96,7 +100,7 @@ object SystemUI {
             window.decorView.systemUiVisibility = flags
 
             // Harman gwmv2: reclaim the OEM side panel (clock card) in immersive mode.
-            if (mode == Settings.FullscreenMode.IMMERSIVE || mode == Settings.FullscreenMode.IMMERSIVE_WITH_NOTCH) {
+            if (wantsOemFullscreen(mode, Settings(root.context).harmanFullscreen)) {
                 @Suppress("DEPRECATION")
                 window.decorView.systemUiVisibility =
                     window.decorView.systemUiVisibility or OEM_FULLSCREEN_BIT

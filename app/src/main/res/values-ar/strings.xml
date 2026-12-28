@@ -94,6 +94,8 @@
 
     <string name="start_in_fullscreen_mode">وضع الشاشة</string>
     <string name="start_in_fullscreen_mode_description">اختر كيفية التعامل مع أشرطة النظام (الحالة والتنقل).</string>
+    <string name="harman_fullscreen">إخفاء اللوحة الجانبية (Harman)</string>
+    <string name="harman_fullscreen_description">لسيارات Haval / GWM المزودة بوحدة Harman. يخفي لوحة الساعة بجانب Android Auto في الوضع الغامر. اتركه متوقفًا في السيارات الأخرى.</string>
 
     <string name="usb_status">حالة USB: %s</string>
     <string name="projection_status">حالة الإسقاط: %s</string>

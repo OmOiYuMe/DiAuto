@@ -142,6 +142,7 @@ class SettingsFragment : Fragment() {
     // Flag to determine if the projection should stretch to fill the screen
     private var pendingStretchToFill: Boolean? = null
     private var pendingForcedScale: Boolean? = null
+    private var pendingHarmanFullscreen: Boolean? = null
     private var pendingHudMirroring: Boolean? = null
     private var pendingUseMeasuredTouchSurface: Boolean? = null
 
@@ -265,6 +266,7 @@ class SettingsFragment : Fragment() {
         // Initialize local state for stretch to fill
         pendingStretchToFill = settings.stretchToFill
         pendingForcedScale = settings.forcedScale
+        pendingHarmanFullscreen = settings.harmanFullscreen
         pendingHudMirroring = settings.hudMirroring
         pendingUseMeasuredTouchSurface = settings.useMeasuredTouchSurface
 
@@ -388,6 +390,7 @@ class SettingsFragment : Fragment() {
         pendingAppLanguage = settings.appLanguage
         pendingStretchToFill = settings.stretchToFill
         pendingForcedScale = settings.forcedScale
+        pendingHarmanFullscreen = settings.harmanFullscreen
         pendingHudMirroring = settings.hudMirroring
         pendingUseMeasuredTouchSurface = settings.useMeasuredTouchSurface
         pendingKillOnDisconnect = settings.killOnDisconnect
@@ -535,6 +538,7 @@ class SettingsFragment : Fragment() {
         // Save the stretch to fill preference
         pendingStretchToFill?.let { settings.stretchToFill = it }
         pendingForcedScale?.let { settings.forcedScale = it }
+        pendingHarmanFullscreen?.let { settings.harmanFullscreen = it }
         pendingHudMirroring?.let { settings.hudMirroring = it }
         pendingUseMeasuredTouchSurface?.let { settings.useMeasuredTouchSurface = it }
 
@@ -659,6 +663,7 @@ class SettingsFragment : Fragment() {
                         pendingAppLanguage != settings.appLanguage ||
                         pendingStretchToFill != settings.stretchToFill ||
                         pendingForcedScale != settings.forcedScale ||
+                        pendingHarmanFullscreen != settings.harmanFullscreen ||
                         pendingHudMirroring != settings.hudMirroring ||
                         pendingUseMeasuredTouchSurface != settings.useMeasuredTouchSurface ||
                         pendingInsetLeft != settings.insetLeft ||
@@ -1519,6 +1524,21 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         ))
+
+        if (pendingFullscreenMode == Settings.FullscreenMode.IMMERSIVE ||
+            pendingFullscreenMode == Settings.FullscreenMode.IMMERSIVE_WITH_NOTCH) {
+            items.add(SettingItem.ToggleSettingEntry(
+                stableId = "harmanFullscreen",
+                nameResId = R.string.harman_fullscreen,
+                descriptionResId = R.string.harman_fullscreen_description,
+                isChecked = pendingHarmanFullscreen ?: false,
+                onCheckedChanged = { isChecked ->
+                    pendingHarmanFullscreen = isChecked
+                    checkChanges()
+                    updateSettingsList()
+                }
+            ))
+        }
 
         items.add(SettingItem.SettingEntry(
             stableId = "viewMode",

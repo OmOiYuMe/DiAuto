@@ -93,6 +93,8 @@
 
     <string name="start_in_fullscreen_mode">开始进入全屏幕模式</string>
     <string name="start_in_fullscreen_mode_description">切换全屏幕模式。 您需要重新启动应用程序才能套用变更。</string>
+    <string name="harman_fullscreen">隐藏侧边面板（Harman）</string>
+    <string name="harman_fullscreen_description">适用于配备 Harman 车机的哈弗 / 长城汽车。在沉浸模式下隐藏 Android Auto 旁边的时钟面板。其他车型请保持关闭。</string>
 
     <string name="usb_status">USB 状态： %s</string>
     <string name="projection_status">投射状态： %s</string>

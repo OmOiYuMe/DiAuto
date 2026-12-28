@@ -94,6 +94,8 @@
 
     <string name="start_in_fullscreen_mode">Iniciar en pantalla completa</string>
     <string name="start_in_fullscreen_mode_description">Activar modo de pantalla completa. Es necesario reiniciar la aplicación para aplicar los cambios.</string>
+    <string name="harman_fullscreen">Ocultar panel lateral (Harman)</string>
+    <string name="harman_fullscreen_description">Para autos Haval / GWM con radio Harman. Oculta el panel del reloj junto a Android Auto en modo inmersivo. Mantener apagado en otros autos.</string>
 
     <string name="usb_status">Estado USB: %s</string>
     <string name="projection_status">Estado de Proyección: %s</string>

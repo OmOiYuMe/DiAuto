@@ -301,6 +301,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
     /** Runs once the window has stayed as it is for [SessionShapePolicy.SETTLE_MS]. */
     private val shapeCheckRunnable = Runnable { redrawIfReshaped() }
+    private val oemFullscreenRunnable = Runnable { reassertOemFullscreen() }
 
     /** Set when this screen ends a session to redraw it, until that disconnect has been seen. */
     private var redrawingForShape = false
@@ -996,6 +997,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         settleFocusCycle()
         watchdogHandler.removeCallbacks(warmRelaunchCheckRunnable)
         watchdogHandler.removeCallbacks(shapeCheckRunnable)
+        watchdogHandler.removeCallbacks(oemFullscreenRunnable)
         watchdogHandler.removeCallbacks(watchdogRunnable)
         watchdogHandler.removeCallbacks(videoWatchdogRunnable)
         watchdogHandler.removeCallbacks(reconnectingWatchdog)
@@ -1347,6 +1349,15 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         }
     }
 
+    /** Sets the OEM bit again, unless the screen mode or the setting changed while this waited. */
+    private fun reassertOemFullscreen() {
+        val mode = activityFullscreenOverride ?: settings.fullscreenMode
+        if (!SystemUI.wantsOemFullscreen(mode, settings.harmanFullscreen)) return
+        val decor = window.decorView
+        @Suppress("DEPRECATION")
+        decor.systemUiVisibility = decor.systemUiVisibility or SystemUI.OEM_FULLSCREEN_BIT
+    }
+
     private fun setFullscreen() {
         val container = findViewById<View>(R.id.container)
 
@@ -1365,16 +1376,11 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         // Harman gwmv2: the OEM side panel (clock card) is drawn shortly after our window
         // gains focus and clears our fullscreen state, so re-assert the OEM bit a moment
-        // later so it wins over the card. No-op on non-Harman devices.
-        if (mode == Settings.FullscreenMode.IMMERSIVE || mode == Settings.FullscreenMode.IMMERSIVE_WITH_NOTCH) {
-            val decor = window.decorView
-            val handler = android.os.Handler(android.os.Looper.getMainLooper())
-            longArrayOf(700L, 1500L).forEach { delayMs ->
-                handler.postDelayed({
-                    @Suppress("DEPRECATION")
-                    decor.systemUiVisibility = decor.systemUiVisibility or SystemUI.OEM_FULLSCREEN_BIT
-                }, delayMs)
-            }
+        // later so it wins over the card.
+        watchdogHandler.removeCallbacks(oemFullscreenRunnable)
+        if (SystemUI.wantsOemFullscreen(mode, settings.harmanFullscreen)) {
+            watchdogHandler.postDelayed(oemFullscreenRunnable, 700)
+            watchdogHandler.postDelayed(oemFullscreenRunnable, 1500)
         }
 
         // Workaround for API < 19 (Jelly Bean) where Sticky Immersive Mode doesn't exist.

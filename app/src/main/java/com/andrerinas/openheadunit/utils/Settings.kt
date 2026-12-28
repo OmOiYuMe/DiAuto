@@ -355,6 +355,11 @@ class Settings(private val context: Context) {
         }
         set(value) { prefs.edit().putInt("fullscreen-mode", value.value).apply() }
 
+    // Harman gwmv2 (GWM / Haval): also hide the OEM side panel in immersive mode. Off by default.
+    var harmanFullscreen: Boolean
+        get() = prefs.getBoolean("harman-fullscreen", false)
+        set(value) { prefs.edit().putBoolean("harman-fullscreen", value).apply() }
+
     @Deprecated("Use fullscreenMode instead")
     var startInFullscreenMode: Boolean
         get() = fullscreenMode != FullscreenMode.NONE
