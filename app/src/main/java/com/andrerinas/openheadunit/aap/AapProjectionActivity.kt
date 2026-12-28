@@ -217,8 +217,6 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     // Age and escalation state of the surface the decoder currently renders to. Reset together in
     // onSurfaceChanged, so each relaunch gets exactly one focus cycle.
     private var lastSurfaceSetMs = 0L
-    /** Margins last sent to the phone via UpdateUiConfigRequest in this activity. */
-    private var lastSentUiMargins: List<Int>? = null
     private var warmRelaunchCycleSpent = false
 
     /**
@@ -1600,15 +1598,9 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
             // on Harman GWMv2 the surface flips 1438 -> 1920 -> 1438 -> 1920 while the OEM side
             // card hides, the local config settles back to full width on its own, and the final
             // 1920 change looked like "no mismatch" — the phone kept the narrow margins.
-            val margins = listOf(
-                HeadUnitScreenConfig.getLeftMargin(),
-                HeadUnitScreenConfig.getTopMargin(),
-                HeadUnitScreenConfig.getRightMargin(),
-                HeadUnitScreenConfig.getBottomMargin()
-            )
-            if (surfaceChanged || margins != lastSentUiMargins) {
-                commManager.sendUpdateUiConfigRequest(margins[0], margins[1], margins[2], margins[3])
-                lastSentUiMargins = margins
+            val margins = HeadUnitScreenConfig.marginsToSend(surfaceChanged)
+            if (margins != null) {
+                commManager.sendUpdateUiConfigRequest(margins.left, margins.top, margins.right, margins.bottom)
                 AppLog.i("[UI_DEBUG_FIX] AA is already running, send corrected via sendUpdateUiConfigRequest")
             }
         }

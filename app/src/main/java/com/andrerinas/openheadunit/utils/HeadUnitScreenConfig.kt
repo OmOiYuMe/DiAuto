@@ -222,6 +222,7 @@ object HeadUnitScreenConfig {
         systemInsetBottom = 0
         isResolutionLocked = false
         announced = null
+        toldMargins = null
     }
 
     @Synchronized
@@ -593,6 +594,31 @@ object HeadUnitScreenConfig {
     fun getTopMargin(): Int = getHeightMargin() / 2
     fun getBottomMargin(): Int = getHeightMargin() - getTopMargin()
 
+    /** The margins on each side of the picture, in pixels of the negotiated resolution. */
+    data class Margins(val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+    /**
+     * What the phone was last told during the running session, by service discovery or by an
+     * update since. Null between sessions. Kept here and not in the projection screen, which may
+     * be recreated under a session: a new one would not know and send the same margins again.
+     */
+    private var toldMargins: Margins? = null
+
+    private fun currentMargins() = Margins(getLeftMargin(), getTopMargin(), getRightMargin(), getBottomMargin())
+
+    /**
+     * The margins to send to the phone now that a surface is ready, or null when it has them.
+     * The caller must send what this returns; it counts as told from here on.
+     */
+    @Synchronized
+    fun marginsToSend(surfaceChanged: Boolean): Margins? {
+        val margins = currentMargins()
+        val told = toldMargins
+        if (!surfaceChanged && (told == null || told == margins)) return null
+        toldMargins = margins
+        return margins
+    }
+
     /**
      * Called when the actual rendering surface dimensions become known (from onSurfaceChanged).
      * Compares with the current usable area and updates the anchor if they differ.
@@ -692,6 +718,7 @@ object HeadUnitScreenConfig {
             SessionShapePolicy.Size(realScreenWidthPx, realScreenHeightPx)
         )
         announced = shape
+        toldMargins = currentMargins()
         AppLog.i("[UI_DEBUG] HeadUnitScreenConfig: Session announced as ${shape.resolution} for a ${shape.canvas} window")
     }
 
@@ -710,6 +737,7 @@ object HeadUnitScreenConfig {
     fun endSession() {
         if (announced == null) return
         announced = null
+        toldMargins = null
         if (isInitialized) recalculate()
     }
 
